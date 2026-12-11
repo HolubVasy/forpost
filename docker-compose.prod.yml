@@ -17,6 +17,8 @@ services:
     image: forpost:latest
     container_name: forpost
     restart: unless-stopped
+    # tini as PID 1 reaps orphaned children (shell, curl), no zombies.
+    init: true
     env_file:
       - .env
     volumes:
