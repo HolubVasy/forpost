@@ -9,6 +9,8 @@ services:
     image: claude-builder:latest
     container_name: claude-builder
     restart: unless-stopped
+    # tini as PID 1 reaps orphaned children (shell, curl), no zombies.
+    init: true
     env_file:
       - .builder.env           # CLAUDE_CODE_OAUTH_TOKEN + personal GITHUB_TOKEN
     working_dir: /work
